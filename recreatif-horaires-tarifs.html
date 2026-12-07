@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>flipgym Montréal | Horaires et tarifs récréatif</title>
-  <meta name="description" content="Horaires et tarifs du secteur récréatif flipgym Montréal pour la session Automne 2026." />
+  <meta name="description" content="Horaires et tarifs du secteur récréatif flipgym Montréal pour la session Hiver 2027." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.flipgym.com/recreatif-horaires-tarifs.html" />
   <meta property="og:locale" content="fr_CA" />
   <meta property="og:site_name" content="flipgym Montréal" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="flipgym Montréal | Horaires et tarifs récréatif" />
-  <meta property="og:description" content="Horaires et tarifs du secteur récréatif flipgym Montréal pour la session Automne 2026." />
+  <meta property="og:description" content="Horaires et tarifs du secteur récréatif flipgym Montréal pour la session Hiver 2027." />
   <meta property="og:url" content="https://www.flipgym.com/recreatif-horaires-tarifs.html" />
   <meta property="og:image" content="https://www.flipgym.com/home-hero-optimized.avif" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="flipgym Montréal | Horaires et tarifs récréatif" />
-  <meta name="twitter:description" content="Horaires et tarifs du secteur récréatif flipgym Montréal pour la session Automne 2026." />
+  <meta name="twitter:description" content="Horaires et tarifs du secteur récréatif flipgym Montréal pour la session Hiver 2027." />
   <meta name="twitter:image" content="https://www.flipgym.com/home-hero-optimized.avif" />
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon-circle.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -151,7 +151,8 @@
       backdrop-filter: blur(12px);
       z-index: 1005;
     }
-    .nav-item:hover .dropdown-menu {
+    .nav-item:hover .dropdown-menu,
+    .nav-item:focus-within .dropdown-menu {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
@@ -719,44 +720,68 @@
     }
 
     @media (max-width: 640px) {
-      .container { padding: 0 18px; }
-      .page { padding: 122px 0 72px; }
+      .container { padding: 0 16px; }
+      .page { padding: 108px 0 40px; }
+      .hero { margin-bottom: 22px; }
+      .hero-frame { padding-top: 22px; }
+      .hero-frame::before { width: 52px; height: 4px; }
+      .hero-kicker { margin-bottom: 12px; font-size: 0.7rem; }
       .hero-title {
-        font-size: clamp(2.3rem, 11vw, 3.5rem);
-        line-height: 1;
+        font-size: clamp(2rem, 9.5vw, 3.5rem);
+        line-height: 1.02;
       }
-      .session-card,
-      .sheet-card,
-      .program-panel,
-      .group-block {
-        padding: 22px;
-      }
-      .program-kicker {
-        padding-top: 0;
-      }
-      .program-age {
-        width: 100%;
-      }
+      .hero-title::after { width: 120px; margin-top: 14px; }
+      .session-card { padding: 16px; margin-bottom: 20px; border-radius: 20px; }
+      .sheet-card { padding: 0; }
+      .sheet-kicker { font-size: 0.72rem; margin-bottom: 12px; }
+      .sheet-grid { gap: 8px; }
+      .date-card { min-width: 0; padding: 12px; gap: 6px; border-radius: 14px; }
+      .date-label { font-size: 0.65rem; }
+      .date-value { font-size: clamp(0.9rem, 3.8vw, 1.15rem); line-height: 1.25; }
       .quick-nav {
         display: grid;
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 22px;
       }
-      .sheet-grid {
-        flex-direction: column;
+      .quick-link { min-height: 44px; padding: 10px 14px; gap: 10px; box-shadow: none; }
+      .quick-label { font-size: 0.75rem; letter-spacing: 0.04em; }
+      .quick-dot { width: 7px; height: 7px; box-shadow: 0 0 0 4px rgba(16,72,139,0.08); }
+      .program-grid { gap: 18px; }
+      .program-panel { padding: 18px 12px 12px; border-radius: 22px; scroll-margin-top: 96px; }
+      .program-panel::before { height: 4px; }
+      .program-header { gap: 10px; margin-bottom: 16px; }
+      .program-kicker { padding: 0 4px; font-size: 0.67rem; letter-spacing: 0.1em; }
+      .program-age {
+        padding: 12px 14px;
+        border-radius: 14px;
+        font-size: 1.45rem;
+        letter-spacing: 0.06em;
       }
-      .group-head,
+      .program-age::before { width: 5px; height: 26px; margin-right: 12px; }
+      .program-age::after { inset: 5px; border-radius: 10px; }
+      .program-body { gap: 12px; }
+      .group-block { padding: 12px; border-radius: 16px; box-shadow: none; }
+      .group-head { margin-bottom: 10px; }
+      .group-title { font-size: 1rem; line-height: 1.3; }
+      .schedule-grid { gap: 8px; }
       .schedule-item {
-        grid-template-columns: 1fr;
-        align-items: start;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 11px 10px;
+        border-radius: 12px;
+        align-items: center;
       }
-      .price-tag {
-        justify-self: start;
-      }
-      .nav-logo img,
-      .footer-brand img {
-        height: 48px;
-      }
+      .time-line { min-width: 0; gap: 8px; font-size: 0.9rem; line-height: 1.55; overflow-wrap: break-word; }
+      .time-line .training-day { display: block; }
+      .time-line .training-separator { display: none; }
+      .time-line::before { width: 6px; height: 6px; box-shadow: none; }
+      .price-tag { min-width: 62px; min-height: 34px; padding: 6px 10px; font-size: 0.88rem; letter-spacing: 0; box-shadow: none; white-space: nowrap; }
+      .group-block.highlight::before { top: 14px; bottom: 14px; width: 3px; }
+      .group-block:hover, .schedule-item:hover, .program-age:hover, .quick-link:hover { transform: none; }
+      .nav-logo img, .footer-brand img { height: 48px; }
     }
+
   </style>
   <link rel="stylesheet" href="mobile-footer.css" />
   <link rel="stylesheet" href="navigation.css" />
@@ -833,15 +858,15 @@
 
       <div class="session-card">
         <div class="sheet-card">
-          <div class="sheet-kicker">Session automne 2026</div>
+          <div class="sheet-kicker">Session hiver 2027</div>
           <div class="sheet-grid">
             <div class="date-card">
               <div class="date-label">Début</div>
-              <div class="date-value">8 septembre 2026</div>
+              <div class="date-value">4 janvier 2027</div>
             </div>
             <div class="date-card">
               <div class="date-label">Fin</div>
-              <div class="date-value">20 décembre 2026</div>
+              <div class="date-value">27 mars 2027</div>
             </div>
           </div>
         </div>
@@ -855,7 +880,6 @@
         <a href="#dix-douze" class="quick-link"><span class="quick-dot"></span><span class="quick-label">10-12 ans</span></a>
         <a href="#gym-ado-treize-quinze" class="quick-link"><span class="quick-dot"></span><span class="quick-label">13-15 ans</span></a>
         <a href="#gym-ado-seize-dix-neuf" class="quick-link"><span class="quick-dot"></span><span class="quick-label">16-19 ans</span></a>
-        <a href="#gym-adulte" class="quick-link"><span class="quick-dot"></span><span class="quick-label">20 ans et plus</span></a>
       </nav>
 
       <section class="program-grid">
@@ -867,8 +891,8 @@
           <div class="program-body">
             <article class="group-block featured">
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Samedi 8h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Dimanche 8h30</div><div class="price-tag">290$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 8h30 à 9h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 8h30 à 9h25</div><div class="price-tag">215$</div></div>
               </div>
             </article>
           </div>
@@ -882,9 +906,9 @@
           <div class="program-body">
             <article class="group-block featured">
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Samedi 8h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 8h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Dimanche 9h30</div><div class="price-tag">285$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 8h30 à 9h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 9h30 à 10h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 9h30 à 10h25</div><div class="price-tag">215$</div></div>
               </div>
             </article>
           </div>
@@ -898,31 +922,35 @@
           <div class="program-body">
             <article class="group-block featured">
               <div class="group-head">
-                <h3 class="group-title">4-6 ans Bronze</h3>
+                <h3 class="group-title">4-6 ans - Bronze</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Samedi 8h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 9h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Lundi 17h30</div><div class="price-tag">250$</div></div>
+                <div class="schedule-item"><div class="time-line">Mercredi 18h00 à 18h55</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 8h30 à 9h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 9h30 à 10h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 10h30 à 11h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 9h30 à 10h25</div><div class="price-tag">215$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 10h30 à 11h25</div><div class="price-tag">215$</div></div>
               </div>
             </article>
             <article class="group-block">
               <div class="group-head">
-                <h3 class="group-title">4-6 ans Argent</h3>
+                <h3 class="group-title">4-6 ans - Argent</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Dimanche 8h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Lundi 17h</div><div class="price-tag">250$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 8h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 9h30</div><div class="price-tag">290$</div></div>
+                <div class="schedule-item"><div class="time-line">Lundi 17h00 à 17h55</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 8h30 à 9h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 9h30 à 10h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 10h30 à 11h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 8h30 à 9h25</div><div class="price-tag">215$</div></div>
               </div>
             </article>
             <article class="group-block">
               <div class="group-head">
-                <h3 class="group-title">4-6 ans Or</h3>
+                <h3 class="group-title">4-6 ans - Or</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Samedi 9h30</div><div class="price-tag">290$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 9h30 à 10h25</div><div class="price-tag">235$</div></div>
               </div>
             </article>
           </div>
@@ -936,58 +964,63 @@
           <div class="program-body">
             <article class="group-block featured">
               <div class="group-head">
-                <h3 class="group-title">7-9 ans Bronze</h3>
+                <h3 class="group-title">7-9 ans - Bronze</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Dimanche 9h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Lundi 18h30</div><div class="price-tag">250$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 9h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 10h30</div><div class="price-tag">290$</div></div>
+                <div class="schedule-item"><div class="time-line">Mardi 19h30 à 20h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Jeudi 19h30 à 20h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 11h30 à 12h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 12h30 à 13h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 11h00 à 11h55</div><div class="price-tag">215$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 12h00 à 12h55</div><div class="price-tag">215$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 13h00 à 13h55</div><div class="price-tag">215$</div></div>
               </div>
             </article>
             <article class="group-block">
               <div class="group-head">
-                <h3 class="group-title">7-9 ans Argent</h3>
+                <h3 class="group-title">7-9 ans - Argent</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Dimanche 11h00</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Lundi 18h</div><div class="price-tag">250$</div></div>
-                <div class="schedule-item"><div class="time-line">Vendredi 17h</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 10h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 11h30</div><div class="price-tag">290$</div></div>
+                <div class="schedule-item"><div class="time-line">Lundi 18h00 à 18h55</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Vendredi 17h00 à 17h55</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 10h30 à 11h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 12h30 à 13h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 13h30 à 14h25</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 14h00 à 14h55</div><div class="price-tag">215$</div></div>
               </div>
             </article>
             <article class="group-block">
               <div class="group-head">
-                <h3 class="group-title">7-9 ans Or</h3>
+                <h3 class="group-title">7-9 ans - Or</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Lundi 19h</div><div class="price-tag">295$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 9h30</div><div class="price-tag">340$</div></div>
+                <div class="schedule-item"><div class="time-line">Lundi 19h00 à 20h25</div><div class="price-tag">275$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 11h30 à 12h55</div><div class="price-tag">275$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 11h30 à 12h55</div><div class="price-tag">255$</div></div>
               </div>
             </article>
             <article class="group-block">
               <div class="group-head">
-                <h3 class="group-title">7-9 ans Platine</h3>
+                <h3 class="group-title">7-9 ans - Platine</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Samedi 10h30</div><div class="price-tag">340$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 10h30 à 11h55</div><div class="price-tag">275$</div></div>
               </div>
             </article>
             <article class="group-block highlight">
               <div class="group-head">
-                <h3 class="group-title">7-9 ans Diamant</h3>
+                <h3 class="group-title">7-9 ans - Diamant</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Jeudi 17h30 / samedi 12h00</div><div class="price-tag">650$</div></div>
+                <div class="schedule-item"><div class="time-line"><span><span class="training-day">Mercredi 17h00 à 18h25</span><span class="training-separator"> / </span><span class="training-day">samedi 12h00 à 13h25</span></span></div><div class="price-tag">520$</div></div>
               </div>
             </article>
             <article class="group-block highlight">
               <div class="group-head">
-                <h3 class="group-title">7-9 ans R1</h3>
+                <h3 class="group-title">7-9 ans - R1</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Lundi 17h / samedi 13h30</div><div class="price-tag">740$</div></div>
+                <div class="schedule-item"><div class="time-line"><span><span class="training-day">Lundi 17h00 à 18h55</span><span class="training-separator"> / </span><span class="training-day">samedi 13h30 à 15h25</span></span></div><div class="price-tag">595$</div></div>
               </div>
             </article>
           </div>
@@ -1001,55 +1034,52 @@
           <div class="program-body">
             <article class="group-block featured">
               <div class="group-head">
-                <h3 class="group-title">10-12 ans Bronze</h3>
+                <h3 class="group-title">10-12 ans - Bronze</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Lundi 19h30</div><div class="price-tag">250$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 11h30</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 12h30</div><div class="price-tag">290$</div></div>
+                <div class="schedule-item"><div class="time-line">Jeudi 19h30 à 20h25</div><div class="price-tag">235$</div></div>
               </div>
             </article>
             <article class="group-block">
               <div class="group-head">
-                <h3 class="group-title">10-12 ans Argent</h3>
+                <h3 class="group-title">10-12 ans - Argent</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Vendredi 18h</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 11h</div><div class="price-tag">290$</div></div>
-                <div class="schedule-item"><div class="time-line">Samedi 13h30</div><div class="price-tag">290$</div></div>
+                <div class="schedule-item"><div class="time-line">Vendredi 18h00 à 18h55</div><div class="price-tag">235$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 15h00 à 15h55</div><div class="price-tag">215$</div></div>
               </div>
             </article>
             <article class="group-block">
               <div class="group-head">
-                <h3 class="group-title">10-12 ans Or</h3>
+                <h3 class="group-title">10-12 ans - Or</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Vendredi 19h</div><div class="price-tag">340$</div></div>
-                <div class="schedule-item"><div class="time-line">Dimanche 12h</div><div class="price-tag">340$</div></div>
+                <div class="schedule-item"><div class="time-line">Vendredi 19h00 à 20h25</div><div class="price-tag">275$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 16h00 à 17h25</div><div class="price-tag">255$</div></div>
               </div>
             </article>
             <article class="group-block">
               <div class="group-head">
-                <h3 class="group-title">10-12 ans Platine</h3>
+                <h3 class="group-title">10-12 ans - Platine</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Mercredi 17h</div><div class="price-tag">340$</div></div>
+                <div class="schedule-item"><div class="time-line">Samedi 14h30 à 15h55</div><div class="price-tag">275$</div></div>
               </div>
             </article>
             <article class="group-block highlight">
               <div class="group-head">
-                <h3 class="group-title">10-12 ans Diamant</h3>
+                <h3 class="group-title">10-12 ans - Diamant</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Mercredi 18h30 / samedi 14h30</div><div class="price-tag">650$</div></div>
+                <div class="schedule-item"><div class="time-line"><span><span class="training-day">Mercredi 19h00 à 20h25</span><span class="training-separator"> / </span><span class="training-day">samedi 16h00 à 17h25</span></span></div><div class="price-tag">520$</div></div>
               </div>
             </article>
             <article class="group-block highlight">
               <div class="group-head">
-                <h3 class="group-title">10-12 ans R1</h3>
+                <h3 class="group-title">10-12 ans - R1</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Mercredi 18h30 / dimanche 9h00</div><div class="price-tag">740$</div></div>
+                <div class="schedule-item"><div class="time-line"><span><span class="training-day">Mercredi 18h30 à 20h25</span><span class="training-separator"> / </span><span class="training-day">dimanche 9h00 à 10h55</span></span></div><div class="price-tag">570$</div></div>
               </div>
             </article>
           </div>
@@ -1061,20 +1091,12 @@
             <h2 class="program-age">13-15 ans</h2>
           </div>
           <div class="program-body">
-            <article class="group-block featured">
-              <div class="group-head">
-                <h3 class="group-title">13-15 ans Initiation</h3>
-              </div>
-              <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Dimanche 11h00</div><div class="price-tag">360$</div></div>
-              </div>
-            </article>
             <article class="group-block highlight">
               <div class="group-head">
-                <h3 class="group-title">13-15 ans Développement</h3>
+                <h3 class="group-title">13-15 ans - Développement</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Lundi 19h / samedi 15h30</div><div class="price-tag">690$</div></div>
+                <div class="schedule-item"><div class="time-line"><span><span class="training-day">Lundi 19h00 à 20h55</span><span class="training-separator"> / </span><span class="training-day">samedi 15h30 à 17h25</span></span></div><div class="price-tag">595$</div></div>
               </div>
             </article>
           </div>
@@ -1088,39 +1110,23 @@
           <div class="program-body">
             <article class="group-block featured">
               <div class="group-head">
-                <h3 class="group-title">16-19 ans Initiation</h3>
+                <h3 class="group-title">16-19 ans - Initiation</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Dimanche 17h30</div><div class="price-tag">340$</div></div>
+                <div class="schedule-item"><div class="time-line">Dimanche 17h30 à 18h55</div><div class="price-tag">255$</div></div>
               </div>
             </article>
             <article class="group-block highlight">
               <div class="group-head">
-                <h3 class="group-title">16-19 ans Développement</h3>
+                <h3 class="group-title">16-19 ans - Développement</h3>
               </div>
               <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Mardi 20h30 / jeudi 20h30</div><div class="price-tag">650$</div></div>
+                <div class="schedule-item"><div class="time-line"><span><span class="training-day">Mardi 20h30 à 21h55</span><span class="training-separator"> / </span><span class="training-day">jeudi 20h30 à 21h55</span></span></div><div class="price-tag">520$</div></div>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="program-panel" id="gym-adulte">
-          <div class="program-header">
-            <div class="program-kicker">Gymnastique pour tous</div>
-            <h2 class="program-age">20 ans et plus</h2>
-          </div>
-          <div class="program-body">
-            <article class="group-block featured">
-              <div class="group-head">
-                <h3 class="group-title">20 ans et plus</h3>
-              </div>
-              <div class="schedule-grid">
-                <div class="schedule-item"><div class="time-line">Vendredi 20h30</div><div class="price-tag">340$</div></div>
-              </div>
-            </article>
-          </div>
-        </section>
 
       </section>
     </div>
@@ -1131,7 +1137,7 @@
       <div class="footer-grid">
         <!-- Colonne 1 : Marque -->
         <div class="footer-brand">
-          <a href="#" class="nav-logo" aria-label="flipgym Montréal">
+          <a href="/" class="nav-logo" aria-label="Retour à l’accueil flipgym Montréal">
             <img decoding="async" src="logo-navbar.avif" alt="flipgym de Montréal" />
           </a>
           <p class="footer-desc">Gymnastique artistique récréative et compétitive à Montréal.</p>
@@ -1203,35 +1209,52 @@
       navbar.classList.toggle('scrolled', window.scrollY > 20);
     });
 
+    const mobileLayout = window.matchMedia('(max-width: 980px)');
+
+    function setDropdownOpen(trigger, isOpen) {
+      trigger.closest('.has-dropdown').classList.toggle('mobile-open', isOpen);
+      if (mobileLayout.matches) {
+        trigger.setAttribute('aria-expanded', String(isOpen));
+      } else {
+        trigger.removeAttribute('aria-expanded');
+      }
+    }
+
+    function closeDropdowns() {
+      mobileDropdownTriggers.forEach((trigger) => setDropdownOpen(trigger, false));
+    }
+
+    function closeMobileMenu() {
+      navbar.classList.remove('menu-open');
+      navToggle?.setAttribute('aria-expanded', 'false');
+      navToggle?.setAttribute('aria-label', 'Ouvrir le menu');
+      closeDropdowns();
+    }
+
+    closeDropdowns();
+    mobileLayout.addEventListener('change', closeMobileMenu);
+
     navToggle?.addEventListener('click', () => {
       const isOpen = navbar.classList.toggle('menu-open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
       navToggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
-      if (!isOpen) {
-        document.querySelectorAll('#mainNav .has-dropdown.mobile-open').forEach((item) => item.classList.remove('mobile-open'));
-      }
+      if (!isOpen) closeDropdowns();
     });
 
     mobileDropdownTriggers.forEach((trigger) => {
       trigger.addEventListener('click', (event) => {
-        if (window.innerWidth > 980) return;
+        if (!mobileLayout.matches) return;
         event.preventDefault();
-        const item = trigger.closest('.has-dropdown');
-        const isOpen = item.classList.toggle('mobile-open');
-        document.querySelectorAll('#mainNav .has-dropdown.mobile-open').forEach((otherItem) => {
-          if (otherItem !== item) otherItem.classList.remove('mobile-open');
-        });
-        trigger.setAttribute('aria-expanded', String(isOpen));
+        const isOpen = !trigger.closest('.has-dropdown').classList.contains('mobile-open');
+        closeDropdowns();
+        setDropdownOpen(trigger, isOpen);
       });
     });
 
     mobileNavLinks.forEach((link) => {
       link.addEventListener('click', () => {
-        if (window.innerWidth <= 980 && link.classList.contains('dropdown-link')) {
-          navbar.classList.remove('menu-open');
-          navToggle?.setAttribute('aria-expanded', 'false');
-          navToggle?.setAttribute('aria-label', 'Ouvrir le menu');
-          document.querySelectorAll('#mainNav .has-dropdown.mobile-open').forEach((item) => item.classList.remove('mobile-open'));
+        if (mobileLayout.matches && link.classList.contains('dropdown-link')) {
+          closeMobileMenu();
         }
       });
     });
