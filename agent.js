@@ -14,7 +14,7 @@ const FLORA_CONFIG = {
     phone: '514 948-2222',
     email: 'flipgym@flipgym.com',
     website: 'https://flipgym.com',
-    registrationUrl: 'https://activitymessenger.com/p/0kjW5he',
+    registrationUrl: 'https://activitymessenger.com/f/c5fUjkd',
     contactFormUrl: 'contact.html#formulaire-contact',
     auditionFormUrl: 'competitif-audition.html#formulaire-audition'
   },
